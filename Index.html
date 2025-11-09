@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holy Cross English School</title>
+  <style>
+    /* ===== BASIC STYLING ===== */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background-color: #0056b3;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-style: italic;
+      font-size: 1em;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    nav a:hover {
+      background-color: #0056b3;
+      transition: 0.3s;
+    }
+
+    /* Hamburger Icon */
+    .menu-toggle {
+      display: none;
+      font-size: 1.5em;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      right: 20px;
+      top: 10px;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=1350&q=80') 
+      no-repeat center center/cover;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    .hero h1 {
+      font-size: 2.5em;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .about, .contact, .gallery, .announcements {
+      background-color: #fff;
+      margin: 20px auto;
+      padding: 30px;
+      max-width: 900px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #0056b3;
+      margin-bottom: 15px;
+      font-size: 1.6em;
+    }
+
+    p {
+      font-size: 1em;
+      line-height: 1.6;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery-images img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .gallery-images img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== ANNOUNCEMENTS ===== */
+    .announcement {
+      background-color: #e8f0fe;
+      border-left: 5px solid #0056b3;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      text-align: left;
+      font-size: 0.95em;
+    }
+
+    .announcement strong {
+      color: #0056b3;
+    }
+
+    /* ===== BUTTONS ===== */
+    button {
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #003d80;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9em;
+      margin-top: 20px;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.6em;
+      }
+
+      .hero {
+        height: 250px;
+      }
+
+      .hero h1 {
+        font-size: 1.5em;
+        padding: 15px;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+      }
+
+      nav a {
+        padding: 10px;
+        font-size: 0.9em;
+        width: 100%;
+        text-align: center;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .about, .contact, .gallery, .announcements {
+        width: 90%;
+        padding: 20px;
+      }
+
+      .gallery-images {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-images {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 1.3em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Holy Cross English School</h1>
+    <p>"Lighted to Enlighten"</p>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </header>
+
+  <nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#academics">Academics</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#announcements">News</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero" id="home">
+    <h1>Welcome to Holy Cross English School</h1>
+  </div>
+
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Holy Cross English School is a place where learning meets inspiration. We provide a nurturing environment that encourages students to achieve academic excellence, discipline, and leadership through holistic education and moral values.</p>
+  </section>
+
+  <section id="academics" class="about">
+    <h2>Academics</h2>
+    <p>We offer classes from Nursery to XII with a dedicated team of teachers. Our modern classrooms, science and computer labs, and co-curricular activities help students grow in knowledge and character.</p>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="gallery-images">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80" alt="School Building">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80" alt="Classroom">
+      <img src="https://images.unsplash.com/photo-1558021212-51b6ecfa0db9?auto=format&fit=crop&w=600&q=80" alt="Students Learning">
+      <img src="https://images.unsplash.com/photo-1510936111840-65e151ad71bb?auto=format&fit=crop&w=600&q=80" alt="Sports Event">
+    </div>
+  </section>
+
+  <section id="announcements" class="announcements">
+    <h2>Latest Announcements</h2>
+    <div class="announcement">
+      <strong>📢 Holiday Notice:</strong> School will remain closed on <b>November 10, 2025</b> for Diwali celebrations.
+    </div>
+    <div class="announcement">
+      <strong>🎓 Annual Function:</strong> Annual Day will be celebrated on <b>December 20, 2025</b>. Parents are invited!
+    </div>
+    <div class="announcement">
+      <strong>🏆 Sports Day:</strong> Inter-House Sports Meet scheduled for <b>January 15, 2026</b>.
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Address:</strong> Holy Cross English School, Sarvar Nagar, Deokali, Ghazipur</p>
+    <p><strong>Phone:</strong> +91 91234 56789</p>
+    <p><strong>Email:</strong> info@holycrossschool.edu.in</p>
+    <button>Send a Message</button>
+  </section>
+
+  <div class="footer">
+    <p>&copy; 2025 Holy Cross English School. All Rights Reserved.</p>
+  </div>
+
+  <!-- ===== JavaScript for Menu Toggle ===== -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('navbar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
